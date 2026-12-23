@@ -319,7 +319,7 @@ public class HomeKeyService extends AccessibilityService {
                     open = new Intent(this, QuickSettingsActivity.class);
                 } else {
                     // Google TV / TCL launcherx exposes its native side panel through this public action.
-                    // Resolve it at runtime so the same build works on TCL models with and without DashboardHandler.
+                    // Resolve it at runtime so one build supports TCL models with and without DashboardHandler.
                     Intent dashboard = new Intent("android.app.action.OPEN_NOTIFICATION_HANDLER_PANEL")
                             .setPackage("com.google.android.apps.tv.launcherx");
                     if (getPackageManager().resolveActivity(dashboard, PackageManager.MATCH_DEFAULT_ONLY) != null) {

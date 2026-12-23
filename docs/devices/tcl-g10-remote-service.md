@@ -7,7 +7,10 @@ The firmware routes Netflix (4062), YouTube (4065), Prime Video (4099), TCL Chan
 and the gear (83 / KEYCODE_NOTIFICATION) through launcherx. Disabling launcherx removes that
 route. The helper reads only WindowManager's debug key-down lines and starts the matching app.
 It does not request `flagRequestFilterKeyEvents`, so it never consumes or delays ordinary
-Android key dispatch and does not interfere with held-volume repeat.
+Android key dispatch and does not interfere with held-volume repeat. Do not bind the launcher's
+`HomeKeyService` or `InputKeyService` alongside it on this firmware: either key-filtering helper
+causes held-volume repeat to collapse to one step per press. The installer removes those two
+helpers from the enabled-service list when it activates this G10 adapter.
 
 ## Explicit opt-in
 

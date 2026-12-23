@@ -151,6 +151,11 @@ public final class TclRemoteKeyService extends AccessibilityService {
     }
 
     @Override
+    public void onAccessibilityEvent(android.view.accessibility.AccessibilityEvent event) {
+        // This service subscribes only to the minimal announcement event type; no event data is needed.
+    }
+
+    @Override
     public void onInterrupt() {
         stopReader();
     }

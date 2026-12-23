@@ -265,8 +265,19 @@ public class HomeKeyService extends AccessibilityService {
         // The stock launcher handled the remote's Settings button; with it disabled the button does nothing.
         if (isSettingsKey(event)) {
             if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) {
-                Intent open = settingsPanel ? new Intent(this, QuickSettingsActivity.class)
-                        : SystemSettings.intent(this, Settings.ACTION_SETTINGS);
+                Intent open;
+                if (settingsPanel) {
+                    open = new Intent(this, QuickSettingsActivity.class);
+                } else {
+                    // Open the stock Google TV / TCL Dashboard when this firmware exposes it.
+                    Intent dashboard = new Intent("android.app.action.OPEN_NOTIFICATION_HANDLER_PANEL")
+                            .setPackage("com.google.android.apps.tv.launcherx");
+                    if (getPackageManager().resolveActivity(dashboard, PackageManager.MATCH_DEFAULT_ONLY) != null) {
+                        open = dashboard;
+                    } else {
+                        open = SystemSettings.intent(this, Settings.ACTION_SETTINGS);
+                    }
+                }
                 try {
                     startActivity(open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
                 } catch (ActivityNotFoundException | SecurityException unavailable) {

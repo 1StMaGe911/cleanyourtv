@@ -313,11 +313,27 @@ public class HomeKeyService extends AccessibilityService {
             RemoteKeys.handle(this, event, null, hold);
             boolean held = hold != null && event.getEventTime() - event.getDownTime() >= RemoteKeys.HOLD_MS;
             if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled() && !held) {
-                Intent open = settingsPanel ? new Intent(this, QuickSettingsActivity.class)
-                        : SystemSettings.intent(this, Settings.ACTION_SETTINGS);
-                // settings_key_clear_task: on MediaTek boards KEYCODE_SETTINGS is also a global key that opens Display &
-                // Sound in the Settings task before this helper sees it; cleared, Back from Settings goes Home, not there.
-                if (settingsClearTask && !settingsPanel) open.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                Intent open;
+                boolean dashboardPanel = false;
+                if (settingsPanel) {
+                    open = new Intent(this, QuickSettingsActivity.class);
+                } else {
+                    // Google TV / TCL launcherx exposes its native side panel through this public action.
+                    // Resolve it at runtime so the same build works on TCL models with and without DashboardHandler.
+                    Intent dashboard = new Intent("android.app.action.OPEN_NOTIFICATION_HANDLER_PANEL")
+                            .setPackage("com.google.android.apps.tv.launcherx");
+                    if (getPackageManager().resolveActivity(dashboard, PackageManager.MATCH_DEFAULT_ONLY) != null) {
+                        open = dashboard;
+                        dashboardPanel = true;
+                    } else {
+                        open = SystemSettings.intent(this, Settings.ACTION_SETTINGS);
+                    }
+                }
+                // Do not clear the task for the native Dashboard: it belongs to the stock launcher.
+                // settings_key_clear_task remains in effect for the original Settings fallback.
+                if (settingsClearTask && !settingsPanel && !dashboardPanel) {
+                    open.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                }
                 try {
                     startActivity(open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
                 } catch (ActivityNotFoundException | SecurityException unavailable) {

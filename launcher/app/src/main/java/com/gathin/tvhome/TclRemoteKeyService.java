@@ -116,9 +116,17 @@ public final class TclRemoteKeyService extends AccessibilityService {
 
     private void openSettings() {
         try {
-            startActivity(new Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            // The gear normally opens TCL/Google TV's side panel. Use the launcher's equivalent
+            // quick panel after launcherx is disabled, rather than dumping the owner into Settings.
+            startActivity(new Intent(this, QuickSettingsActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         } catch (ActivityNotFoundException | SecurityException error) {
-            Log.w(TAG, "TV Settings could not be opened", error);
+            Log.w(TAG, "Launcher quick settings could not be opened; falling back to TV Settings", error);
+            try {
+                startActivity(new Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            } catch (ActivityNotFoundException | SecurityException fallback) {
+                Log.w(TAG, "TV Settings could not be opened", fallback);
+            }
         }
     }
 
@@ -134,20 +142,8 @@ public final class TclRemoteKeyService extends AccessibilityService {
     }
 
     private void launchTclChannel() {
-        PackageManager pm = getPackageManager();
-        for (ApplicationInfo app : pm.getInstalledApplications(0)) {
-            String label;
-            try {
-                label = pm.getApplicationLabel(app).toString().toLowerCase(Locale.ROOT);
-            } catch (RuntimeException ignored) {
-                continue;
-            }
-            if (label.equals("tcl channel") || label.equals("tcl tv channel")) {
-                launchPackage(app.packageName);
-                return;
-            }
-        }
-        Log.i(TAG, "TCL Channel app was not found by its installed label");
+        // TCL's Live TV / channel guide is com.tcl.tv on the documented G10 firmware.
+        launchPackage("com.tcl.tv");
     }
 
     @Override

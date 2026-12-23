@@ -33,14 +33,13 @@ as a blanket workaround for other TCL families.
 
 | Remote button | WindowManager keyCode | Action |
 |---|---:|---|
-| Gear | 83 / KEYCODE_NOTIFICATION | Android TV Settings |
+| Gear | 83 / KEYCODE_NOTIFICATION | Launcher quick settings panel (TV Settings, Display, Network, Apps) |
 | Netflix | 4062 | Netflix |
 | YouTube | 4065 | YouTube |
 | Prime Video | 4099 | Prime Video |
-| TCL Channel | 4020 | Installed app labelled TCL Channel |
+| TCL Channel / TV | 4020 | `com.tcl.tv` (TCL Live TV / channel guide) |
 
-Unknown keys and all key-up / repeat events are ignored. The TCL Channel package is resolved
-from the installed app label rather than assuming a package name.
+Unknown keys and all key-up / repeat events are ignored. The TCL TV app is launched as `com.tcl.tv`, the package used by the documented G10 firmware.
 
 ## Limits and validation
 

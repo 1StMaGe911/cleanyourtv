@@ -157,4 +157,6 @@
     <string name="clock_format_system">Системные</string>
     <string name="clock_format_12">12-часовой</string>
     <string name="clock_format_24">24-часовой</string>
+    <string name="tcl_remote_key_name">Кнопки пульта TCL</string>
+    <string name="tcl_remote_key_description">Возвращает кнопки приложений и настроек на TCL G10, не перехватывая громкость и навигацию.</string>
 </resources>

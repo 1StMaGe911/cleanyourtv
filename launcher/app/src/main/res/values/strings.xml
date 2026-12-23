@@ -160,4 +160,6 @@
     <string name="clock_format_system">System</string>
     <string name="clock_format_12">12-hour</string>
     <string name="clock_format_24">24-hour</string>
+    <string name="tcl_remote_key_name">TCL remote buttons</string>
+    <string name="tcl_remote_key_description">Restores TCL G10 remote app and Settings buttons without filtering volume or navigation keys.</string>
 </resources>

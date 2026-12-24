@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.net.Uri;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
@@ -15,12 +16,17 @@ import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
 /** Remote-friendly settings owned by the launcher; system settings stay one row away. */
 public final class LauncherSettingsActivity extends Activity {
+    private static final int REQUEST_WALLPAPER_FILE = 4107;
+    private static final String CUSTOM_WALLPAPER_PREFIX = "custom_wallpaper";
     @Override
     protected void attachBaseContext(android.content.Context base) {
         super.attachBaseContext(LauncherLocale.wrap(base));   // locale
@@ -224,6 +230,7 @@ public final class LauncherSettingsActivity extends Activity {
                     Toast.makeText(this, R.string.wallpaper_applied, Toast.LENGTH_SHORT).show();
                     refresh();
                 })
+                .setPositiveButton(R.string.wallpaper_choose_file, (dialog, which) -> chooseWallpaperFile())
                 .setNeutralButton(R.string.wallpaper_theme_default, (dialog, which) -> {
                     choices.edit().remove(Config.WALLPAPER_CHOICE_KEY).apply();
                     changed();
@@ -231,6 +238,61 @@ public final class LauncherSettingsActivity extends Activity {
                 })
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
+    }
+
+    private void chooseWallpaperFile() {
+        Intent picker = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        picker.addCategory(Intent.CATEGORY_OPENABLE);
+        picker.setType("image/*");
+        try {
+            startActivityForResult(picker, REQUEST_WALLPAPER_FILE);
+        } catch (ActivityNotFoundException | SecurityException e) {
+            Toast.makeText(this, R.string.not_available, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != REQUEST_WALLPAPER_FILE || resultCode != RESULT_OK
+                || data == null || data.getData() == null) return;
+        Uri uri = data.getData();
+        String mime = getContentResolver().getType(uri);
+        String extension = "image/png".equals(mime) ? ".png"
+                : "image/webp".equals(mime) ? ".webp" : ".jpg";
+        File base = Config.dir(this);
+        if (base == null) {
+            Toast.makeText(this, R.string.wallpaper_import_failed, Toast.LENGTH_LONG).show();
+            return;
+        }
+        File folder = new File(base, "wallpapers");
+        if (!folder.exists() && !folder.mkdirs()) {
+            Toast.makeText(this, R.string.wallpaper_import_failed, Toast.LENGTH_LONG).show();
+            return;
+        }
+        File target = new File(folder, CUSTOM_WALLPAPER_PREFIX + extension);
+        byte[] buffer = new byte[8192];
+        long total = 0;
+        try (InputStream input = getContentResolver().openInputStream(uri);
+             FileOutputStream output = new FileOutputStream(target, false)) {
+            if (input == null) throw new IOException("No input stream");
+            int count;
+            while ((count = input.read(buffer)) != -1) {
+                total += count;
+                if (total > 10L * 1024L * 1024L) throw new IOException("Image exceeds 10 MB");
+                output.write(buffer, 0, count);
+            }
+            if (total == 0) throw new IOException("Empty image");
+            choices.edit().putString(Config.WALLPAPER_CHOICE_KEY, target.getName()).apply();
+            changed();
+            Toast.makeText(this, R.string.wallpaper_applied, Toast.LENGTH_SHORT).show();
+            refresh();
+        } catch (IOException | SecurityException e) {
+            // A partial copy must never appear as a selectable wallpaper.
+            //noinspection ResultOfMethodCallIgnored
+            target.delete();
+            Toast.makeText(this, R.string.wallpaper_import_failed, Toast.LENGTH_LONG).show();
+        }
     }
 
     private void showStylePicker(int title, String key, String[] values, int[] labels) {

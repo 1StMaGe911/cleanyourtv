@@ -60,6 +60,8 @@ public class HomeKeyService extends AccessibilityService {
     private int[] settingsKeycodes = new int[0];
     private boolean settingsPanel;
     private boolean settingsClearTask;
+    /** True only when this service actually requests accessibility key-event filtering. */
+    private boolean keyEventsEnabled;
     /** consume_volume_keys: Volume Up/Down go to VolumeKeys instead of on to the firmware. */
     private boolean consumeVolumeKeys;
     /** app_keys, the same maps InputKeyService reads, for setups that run only this service. */
@@ -206,6 +208,7 @@ public class HomeKeyService extends AccessibilityService {
         repairRecord = config.restoreKeyServices;
         if (repairRecord) ServiceRepair.connected(this, getClass());
         settingsKeycodes = config.settingsKeycodes;
+        keyEventsEnabled = config.keyFilter;
         settingsPanel = config.settingsKeyPanel;
         settingsClearTask = config.settingsKeyClearTask;
         consumeVolumeKeys = config.consumeVolumeKeys;
@@ -281,6 +284,9 @@ public class HomeKeyService extends AccessibilityService {
     }
 
     boolean handlesSettingsKeyCode(int keyCode) {
+        // A bound service is not necessarily receiving key events: key_filter=false explicitly removes
+        // FLAG_REQUEST_FILTER_KEY_EVENTS. In that case the TCL log bridge must open the panel itself.
+        if (!keyEventsEnabled) return false;
         if (keyCode == KeyEvent.KEYCODE_SETTINGS) return true;
         for (int code : settingsKeycodes) if (code == keyCode) return true;
         return false;

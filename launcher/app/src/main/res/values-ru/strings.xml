@@ -170,4 +170,9 @@
     <string name="clock_format_24">24-часовой</string>
     <string name="tcl_remote_key_name">Кнопки пульта TCL</string>
     <string name="tcl_remote_key_description">Возвращает кнопки приложений и настроек на TCL G10, не перехватывая громкость и навигацию.</string>
+    <string name="wallpaper_manage">Управление своими обоями</string>
+    <string name="wallpaper_no_custom">Своих обоев пока нет</string>
+    <string name="wallpaper_delete_title">Удалить обои?</string>
+    <string name="wallpaper_delete_message">Удалить %1$s? Это действие нельзя отменить.</string>
+    <string name="wallpaper_deleted">Обои удалены</string>
 </resources>

@@ -60,6 +60,8 @@
     <string name="wallpaper_none">None</string>
     <string name="wallpaper_applied">Wallpaper changed</string>
     <string name="wallpaper_theme_default">Theme default</string>
+    <string name="wallpaper_choose_file">Choose image from files</string>
+    <string name="wallpaper_import_failed">Could not import wallpaper. Images up to 10 MB are supported.</string>
     <string name="glass_style_label">Focus highlight</string>
     <string name="glass_style_state">Focus style: %1$s</string>
     <string name="glow_style_label">Focus glow shape</string>

@@ -47,6 +47,8 @@ final class QuickSettingsOverlay {
         LinearLayout rows = root.findViewById(R.id.rows);
         addRow(rows, R.drawable.ic_settings, R.string.tv_settings, 0,
                 SystemSettings.intent(service, Settings.ACTION_SETTINGS));
+        addRow(rows, R.drawable.ic_livetv, R.string.quick_channels, 0,
+                SystemSettings.channelsIntent(service));
         addRow(rows, R.drawable.ic_picture, R.string.quick_picture, 0,
                 SystemSettings.displayIntent(service));
         addRow(rows, R.drawable.ic_wifi, R.string.quick_network, 0,
@@ -82,6 +84,10 @@ final class QuickSettingsOverlay {
             overlay.windows.addView(overlay.root, params);
             current = overlay;
             // Focus only after attachment; before addView Android has no window to focus.
+            View panel = overlay.root.findViewById(R.id.panel);
+            panel.setAlpha(0f);
+            panel.setTranslationX(34f);
+            panel.animate().alpha(1f).translationX(0f).setDuration(220L).start();
             overlay.root.post(() -> {
                 LinearLayout attachedRows = overlay.root.findViewById(R.id.rows);
                 if (attachedRows != null && attachedRows.getChildCount() > 0) {
@@ -108,7 +114,7 @@ final class QuickSettingsOverlay {
     }
 
     private void addRow(LinearLayout rows, int icon, int title, int status, Intent target) {
-        View row = LayoutInflater.from(root.getContext()).inflate(R.layout.item_input, rows, false);
+        View row = LayoutInflater.from(root.getContext()).inflate(R.layout.item_quick_menu, rows, false);
         ((ImageView) row.findViewById(R.id.icon)).setImageResource(icon);
         ((TextView) row.findViewById(R.id.title)).setText(title);
         row.findViewById(R.id.dot).setVisibility(View.GONE);

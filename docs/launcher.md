@@ -89,9 +89,12 @@ The launcher's own page has these rows, top to bottom:
   its own row (`dock_row`, on by default).
 - **Clock**: **System** follows the TV's 12- or 24-hour setting; **12-hour** or **24-hour** sets the launcher's
   clocks (Home and the clock screensaver) to that, whatever the TV uses (`clock_format` in a theme).
-- **Wallpaper**: one picture from the theme's collection (or its `wallpaper.jpg`), **None**, or **Theme
-  default**. A pick holds that picture and stops the rotation until you choose Theme default, press
-  Follow theme, or push the theme again.
+- **Wallpaper**: one picture from the theme's collection (or its `wallpaper.jpg`), an imported image
+  (up to 50 MB), **None**, or **Theme default**. **Manage custom wallpapers** lists imported images and lets
+  you delete them; deleting the active image returns to the theme default. A pick holds that picture and stops
+  the rotation until you choose Theme default, press Follow theme, or push the theme again.
+- **Focus style**: Glass, Rim or Halo; **Glow shape**: Radial or Horizon. These change the focused tile's
+  highlight and ambient glow.
 - **Animations** on or off, and **Advanced effects** (tile lift, icon zoom and smooth ambient-colour
   transitions; they may use more memory) once animations are on.
 - **Open on start**, only with `open_on_start_choice`: Off, or an app that opens instead of Home the first

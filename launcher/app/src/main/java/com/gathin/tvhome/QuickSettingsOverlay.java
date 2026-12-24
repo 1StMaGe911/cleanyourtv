@@ -62,7 +62,7 @@ final class QuickSettingsOverlay {
         return current != null;
     }
 
-    static void toggle(HomeKeyService service) {
+    static void toggle(AccessibilityService service) {
         if (current != null) {
             hide(service);
             return;

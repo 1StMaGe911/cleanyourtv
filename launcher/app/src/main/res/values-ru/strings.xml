@@ -80,7 +80,16 @@
     <string name="wallpaper_none">Нет</string>
     <string name="wallpaper_applied">Обои изменены</string>
     <string name="wallpaper_theme_default">Как в теме</string>
-    <string name="animations_state">Анимация: %1$s</string>
+    <string name="glass_style_label">Подсветка фокуса</string>
+    <string name="glass_style_state">Стиль выделения: %1$s</string>
+    <string name="glow_style_label">Форма свечения</string>
+    <string name="glow_style_state">Форма свечения: %1$s</string>
+    <string name="style_glass">Стекло</string>
+    <string name="style_rim">Контур</string>
+    <string name="style_halo">Ореол</string>
+    <string name="style_radial">Радиальная</string>
+    <string name="style_horizon">Горизонт</string>
+    <string name="animations_state">    <string name="animations_state">Анимация: %1$s</string>
     <string name="advanced_effects">Расширенные эффекты</string>
     <string name="advanced_effects_state">Расширенные эффекты: %1$s</string>
     <string name="open_on_start_label">Открывать при запуске</string>

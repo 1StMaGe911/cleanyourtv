@@ -176,4 +176,8 @@
     <string name="wallpaper_delete_message">Удалить %1$s? Это действие нельзя отменить.</string>
     <string name="wallpaper_deleted">Обои удалены</string>
     <string name="wallpaper_delete_action">Удалить</string>
+    <string name="quick_menu_brand">CLEAN YOUR TV</string>
+    <string name="quick_menu_subtitle">БЫСТРЫЕ НАСТРОЙКИ</string>
+    <string name="quick_menu_footer">ПЕРЕМЕЩЕНИЕ  ·  OK — ВЫБРАТЬ  ·  BACK — ЗАКРЫТЬ</string>
+    <string name="quick_channels">Настройка телеканалов</string>
 </resources>

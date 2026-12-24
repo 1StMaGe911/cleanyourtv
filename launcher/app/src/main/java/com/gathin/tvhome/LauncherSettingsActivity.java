@@ -348,8 +348,9 @@ public final class LauncherSettingsActivity extends Activity {
                         : wallpaperCurrent != null ? wallpaperCurrent
                         : getString(R.string.wallpaper_theme_default)));
         openOnStartChoice.setText(getString(R.string.open_on_start_state, openOnStartLabel()));
-        String glass = choices.getString(Config.GLASS_STYLE_KEY, Config.GLASS_DEFAULT);
-        String glow = choices.getString(Config.GLOW_STYLE_KEY, Config.GLOW_RADIAL);
+        Config currentStyle = Config.load(this);
+        String glass = currentStyle.glassStyle;
+        String glow = currentStyle.glowStyle;
         glassStyleChoice.setText(getString(R.string.glass_style_state, styleLabel(glass)));
         glowStyleChoice.setText(getString(R.string.glow_style_state, styleLabel(glow)));
         followThemeChoice.setSelected(!hasOnTvChoices());

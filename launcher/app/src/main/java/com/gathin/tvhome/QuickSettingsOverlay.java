@@ -93,7 +93,7 @@ final class QuickSettingsOverlay {
         }
     }
 
-    static void hide(HomeKeyService service) {
+    static void hide(AccessibilityService service) {
         QuickSettingsOverlay overlay = current;
         if (overlay != null) overlay.hide();
     }

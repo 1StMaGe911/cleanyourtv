@@ -61,6 +61,27 @@ final class SystemSettings {
         return null;
     }
 
+    /**
+     * Opens a TV channel setup page when the firmware publishes a standard TV settings action.
+     * Vendor builds use different action names; if none is available, fall back to the TV settings hub.
+     */
+    static Intent channelsIntent(Context context) {
+        PackageManager pm = context.getPackageManager();
+        String[] actions = {
+                "android.settings.TV_CHANNELS_SETTINGS",
+                "android.settings.CHANNELS_SETTINGS",
+                "android.settings.TV_INPUTS_SETTINGS",
+                "android.settings.LIVE_TV_SETTINGS",
+                "android.settings.TV_SETTINGS"
+        };
+        for (String action : actions) {
+            Intent candidate = new Intent(action);
+            ResolveInfo resolved = pm.resolveActivity(candidate, PackageManager.MATCH_DEFAULT_ONLY);
+            if (resolved != null && !resolved.activityInfo.name.contains("CTSDummy")) return candidate;
+        }
+        return intent(context, Settings.ACTION_SETTINGS);
+    }
+
     /** The TV's App info page for pkg, or null where the firmware has none (CVTE's settings app, #1202). */
     static Intent appInfo(Context context, String pkg) {
         Intent info = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + pkg));

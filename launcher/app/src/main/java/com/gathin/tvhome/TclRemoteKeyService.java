@@ -105,6 +105,7 @@ public final class TclRemoteKeyService extends AccessibilityService {
             case "4099":
                 launchPackage("com.amazon.amazonvideo.livingroom");
                 break;
+            case "4001": // Alternate vendor code observed on TCL G10 / P7L firmware.
             case "4020":
                 launchTclChannel();
                 break;

@@ -258,8 +258,14 @@ public final class LauncherSettingsActivity extends Activity {
                 || data == null || data.getData() == null) return;
         Uri uri = data.getData();
         String mime = getContentResolver().getType(uri);
-        String extension = "image/png".equals(mime) ? ".png"
-                : "image/webp".equals(mime) ? ".webp" : ".jpg";
+        String extension;
+        if ("image/jpeg".equals(mime) || "image/jpg".equals(mime)) extension = ".jpg";
+        else if ("image/png".equals(mime)) extension = ".png";
+        else if ("image/webp".equals(mime)) extension = ".webp";
+        else {
+            Toast.makeText(this, R.string.wallpaper_import_failed, Toast.LENGTH_LONG).show();
+            return;
+        }
         File base = Config.dir(this);
         if (base == null) {
             Toast.makeText(this, R.string.wallpaper_import_failed, Toast.LENGTH_LONG).show();
@@ -271,10 +277,11 @@ public final class LauncherSettingsActivity extends Activity {
             return;
         }
         File target = new File(folder, CUSTOM_WALLPAPER_PREFIX + extension);
+        File temporary = new File(folder, CUSTOM_WALLPAPER_PREFIX + ".tmp");
         byte[] buffer = new byte[8192];
         long total = 0;
         try (InputStream input = getContentResolver().openInputStream(uri);
-             FileOutputStream output = new FileOutputStream(target, false)) {
+             FileOutputStream output = new FileOutputStream(temporary, false)) {
             if (input == null) throw new IOException("No input stream");
             int count;
             while ((count = input.read(buffer)) != -1) {
@@ -283,6 +290,14 @@ public final class LauncherSettingsActivity extends Activity {
                 output.write(buffer, 0, count);
             }
             if (total == 0) throw new IOException("Empty image");
+            if (target.exists() && !target.delete()) throw new IOException("Cannot replace wallpaper");
+            if (!temporary.renameTo(target)) throw new IOException("Cannot save wallpaper");
+            File[] oldCustom = folder.listFiles((dir, name) ->
+                    name.startsWith(CUSTOM_WALLPAPER_PREFIX + ".") && !name.equals(target.getName()));
+            if (oldCustom != null) for (File oldFile : oldCustom) {
+                //noinspection ResultOfMethodCallIgnored
+                oldFile.delete();
+            }
             choices.edit().putString(Config.WALLPAPER_CHOICE_KEY, target.getName()).apply();
             changed();
             Toast.makeText(this, R.string.wallpaper_applied, Toast.LENGTH_SHORT).show();
@@ -290,7 +305,7 @@ public final class LauncherSettingsActivity extends Activity {
         } catch (IOException | SecurityException e) {
             // A partial copy must never appear as a selectable wallpaper.
             //noinspection ResultOfMethodCallIgnored
-            target.delete();
+            temporary.delete();
             Toast.makeText(this, R.string.wallpaper_import_failed, Toast.LENGTH_LONG).show();
         }
     }

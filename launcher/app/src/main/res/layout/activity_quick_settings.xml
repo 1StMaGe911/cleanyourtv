@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Quick settings opened by the remote's Settings button: the Inputs dropdown's glass panel, placed
-     under the Settings pill so it lines up on Home and sits top right over any app. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/scrim"
     android:layout_width="match_parent"
@@ -8,21 +6,70 @@
 
     <LinearLayout
         android:id="@+id/panel"
-        android:layout_width="wrap_content"
-        android:minWidth="220dp"
+        android:layout_width="310dp"
         android:layout_height="wrap_content"
         android:layout_gravity="top|end"
-        android:layout_marginTop="105dp"
-        android:layout_marginEnd="56dp"
+        android:layout_marginTop="92dp"
+        android:layout_marginEnd="42dp"
         android:orientation="vertical"
         android:background="@drawable/glass_panel"
-        android:padding="6dp"
-        android:elevation="12dp">
+        android:padding="14dp"
+        android:elevation="18dp">
+
+        <TextView
+            android:id="@+id/menu_brand"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/quick_menu_brand"
+            android:textColor="#FFE0B85F"
+            android:textSize="12sp"
+            android:letterSpacing="0.18"
+            android:fontFamily="@string/font_medium"
+            android:paddingStart="8dp"
+            android:paddingTop="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/quick_menu_subtitle"
+            android:textColor="#BFC8CDD6"
+            android:textSize="11sp"
+            android:fontFamily="@string/font_regular"
+            android:paddingStart="8dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="12dp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="6dp"
+            android:layout_marginBottom="8dp"
+            android:background="#33D8B65D" />
 
         <LinearLayout
             android:id="@+id/rows"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="6dp"
+            android:background="#26FFFFFF" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/quick_menu_footer"
+            android:textColor="#809AA3B2"
+            android:textSize="10sp"
+            android:letterSpacing="0.06"
+            android:paddingStart="8dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="2dp" />
     </LinearLayout>
 </FrameLayout>

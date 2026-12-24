@@ -154,4 +154,24 @@
     <string name="clock_format_system">מערכת</string>
     <string name="clock_format_12">12 שעות</string>
     <string name="clock_format_24">24 שעות</string>
+    <string name="date_format_home">EEEE\nd בMMMM</string>
+    <string name="wallpaper_choose_file">בחירת תמונה מהקבצים</string>
+    <string name="wallpaper_import_failed">לא ניתן לייבא את הטפט. נתמכות תמונות עד 50 MB.</string>
+    <string name="glass_style_label">סגנון הדגשת המיקוד</string>
+    <string name="glass_style_state">סגנון הדגשה: %1$s</string>
+    <string name="glow_style_label">צורת הזוהר</string>
+    <string name="glow_style_state">צורת הזוהר: %1$s</string>
+    <string name="style_glass">זכוכית</string>
+    <string name="style_rim">קו מתאר</string>
+    <string name="style_halo">הילה</string>
+    <string name="style_radial">רדיאלי</string>
+    <string name="style_horizon">אופק</string>
+    <string name="tcl_remote_key_name">כפתורי השלט של TCL</string>
+    <string name="tcl_remote_key_description">מחזיר את כפתורי האפליקציות וההגדרות בשלטי TCL G10, בלי להשתלט על עוצמת הקול והניווט.</string>
+    <string name="wallpaper_manage">ניהול טפטים מותאמים אישית</string>
+    <string name="wallpaper_no_custom">עדיין אין טפטים מותאמים אישית</string>
+    <string name="wallpaper_delete_title">למחוק את הטפט?</string>
+    <string name="wallpaper_delete_message">למחוק את %1$s? לא ניתן לבטל פעולה זו.</string>
+    <string name="wallpaper_deleted">הטפט נמחק</string>
+    <string name="wallpaper_delete_action">מחיקה</string>
 </resources>

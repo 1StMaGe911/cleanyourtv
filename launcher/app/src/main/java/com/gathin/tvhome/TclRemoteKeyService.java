@@ -53,11 +53,13 @@ public final class TclRemoteKeyService extends AccessibilityService {
 
     private boolean isSupportedG10() {
         String manufacturer = android.os.Build.MANUFACTURER;
+        String brand = android.os.Build.BRAND;
         String device = android.os.Build.DEVICE;
         String product = android.os.Build.PRODUCT;
-        return manufacturer != null && manufacturer.toLowerCase(Locale.ROOT).contains("tcl")
-                && ("G10".equalsIgnoreCase(device)
-                    || (product != null && product.toUpperCase(Locale.ROOT).startsWith("G10_4K")));
+        boolean isTcl = (manufacturer != null && manufacturer.toLowerCase(Locale.ROOT).contains("tcl"))
+                || (brand != null && brand.toLowerCase(Locale.ROOT).contains("tcl"));
+        return isTcl && ("G10".equalsIgnoreCase(device)
+                || (product != null && product.toUpperCase(Locale.ROOT).startsWith("G10_4K")));
     }
 
     private void startReader() {

@@ -39,6 +39,8 @@ public final class LauncherSettingsActivity extends Activity {
     private TextView advancedChoice;
     private TextView followThemeChoice;
     private TextView openOnStartChoice;
+    private TextView glassStyleChoice;
+    private TextView glowStyleChoice;
     private int columns;
     private int rowsBelowDock;
     private int dockOpacity;
@@ -125,6 +127,16 @@ public final class LauncherSettingsActivity extends Activity {
         }
         wallpaperChoice = findViewById(R.id.wallpaperChoice);
         wallpaperChoice.setOnClickListener(v -> showWallpaperPicker());
+        glassStyleChoice = findViewById(R.id.glassStyleChoice);
+        glassStyleChoice.setOnClickListener(v -> showStylePicker(
+                R.string.glass_style_label, Config.GLASS_STYLE_KEY,
+                new String[]{"glass", "rim", "halo"},
+                new int[]{R.string.style_glass, R.string.style_rim, R.string.style_halo}));
+        glowStyleChoice = findViewById(R.id.glowStyleChoice);
+        glowStyleChoice.setOnClickListener(v -> showStylePicker(
+                R.string.glow_style_label, Config.GLOW_STYLE_KEY,
+                new String[]{"radial", "horizon"},
+                new int[]{R.string.style_radial, R.string.style_horizon}));
         animationsChoice = findViewById(R.id.animationsChoice);
         animationsChoice.setOnClickListener(v -> {
             animations = !animations;
@@ -214,6 +226,23 @@ public final class LauncherSettingsActivity extends Activity {
                     choices.edit().remove(Config.WALLPAPER_CHOICE_KEY).apply();
                     changed();
                     refresh();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void showStylePicker(int title, String key, String[] values, int[] labels) {
+        String current = choices.getString(key, null);
+        int checked = 0;
+        for (int i = 0; i < values.length; i++) if (values[i].equals(current)) checked = i;
+        String[] names = new String[labels.length];
+        for (int i = 0; i < labels.length; i++) names[i] = getString(labels[i]);
+        new AlertDialog.Builder(this).setTitle(title)
+                .setSingleChoiceItems(names, checked, (dialog, which) -> {
+                    choices.edit().putString(key, values[which]).apply();
+                    changed();
+                    refresh();
+                    dialog.dismiss();
                 })
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
@@ -317,11 +346,24 @@ public final class LauncherSettingsActivity extends Activity {
                         : wallpaperCurrent != null ? wallpaperCurrent
                         : getString(R.string.wallpaper_theme_default)));
         openOnStartChoice.setText(getString(R.string.open_on_start_state, openOnStartLabel()));
+        String glass = choices.getString(Config.GLASS_STYLE_KEY, Config.GLASS_DEFAULT);
+        String glow = choices.getString(Config.GLOW_STYLE_KEY, Config.GLOW_RADIAL);
+        glassStyleChoice.setText(getString(R.string.glass_style_state, styleLabel(glass)));
+        glowStyleChoice.setText(getString(R.string.glow_style_state, styleLabel(glow)));
         followThemeChoice.setSelected(!hasOnTvChoices());
     }
 
+    private String styleLabel(String value) {
+        if ("rim".equals(value)) return getString(R.string.style_rim);
+        if ("halo".equals(value)) return getString(R.string.style_halo);
+        if ("horizon".equals(value)) return getString(R.string.style_horizon);
+        if ("radial".equals(value)) return getString(R.string.style_radial);
+        return getString(R.string.style_glass);
+    }
+
     private boolean hasOnTvChoices() {
-        return choices.contains("columns") || choices.contains(Config.ROWS_BELOW_DOCK_KEY)
+        return choices.contains(Config.GLASS_STYLE_KEY) || choices.contains(Config.GLOW_STYLE_KEY)
+                || choices.contains("columns") || choices.contains(Config.ROWS_BELOW_DOCK_KEY)
                 || choices.contains("animations") || choices.contains("advanced_effects")
                 || choices.contains(Config.WALLPAPER_CHOICE_KEY) || choices.contains(Config.DOCK_OPACITY_KEY)
                 || choices.contains(Config.CLOCK_FORMAT_KEY) || choices.contains(OpenOnStart.KEY);

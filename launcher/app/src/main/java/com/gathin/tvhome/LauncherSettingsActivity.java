@@ -136,12 +136,12 @@ public final class LauncherSettingsActivity extends Activity {
         findViewById(R.id.manageWallpapersChoice).setOnClickListener(v -> showCustomWallpaperManager());
         glassStyleChoice = findViewById(R.id.glassStyleChoice);
         glassStyleChoice.setOnClickListener(v -> showStylePicker(
-                R.string.glass_style_label, Config.GLASS_STYLE_KEY,
+                R.string.glass_style_label, Config.STYLE_GLASS_KEY,
                 new String[]{"glass", "rim", "halo"},
                 new int[]{R.string.style_glass, R.string.style_rim, R.string.style_halo}));
         glowStyleChoice = findViewById(R.id.glowStyleChoice);
         glowStyleChoice.setOnClickListener(v -> showStylePicker(
-                R.string.glow_style_label, Config.GLOW_STYLE_KEY,
+                R.string.glow_style_label, Config.STYLE_GLOW_KEY,
                 new String[]{"radial", "horizon"},
                 new int[]{R.string.style_radial, R.string.style_horizon}));
         animationsChoice = findViewById(R.id.animationsChoice);
@@ -177,7 +177,7 @@ public final class LauncherSettingsActivity extends Activity {
             choices.edit().remove("columns").remove(Config.ROWS_BELOW_DOCK_KEY).remove("animations")
                     .remove("advanced_effects").remove(Config.WALLPAPER_CHOICE_KEY)
                     .remove(Config.DOCK_OPACITY_KEY).remove(Config.CLOCK_FORMAT_KEY)
-                    .remove(Config.GLASS_STYLE_KEY).remove(Config.GLOW_STYLE_KEY)
+                    .remove(Config.STYLE_GLASS_KEY).remove(Config.STYLE_GLOW_KEY)
                     .remove(OpenOnStart.KEY).commit();
             Config current = Config.load(this);
             columns = current.columns;
@@ -473,7 +473,7 @@ public final class LauncherSettingsActivity extends Activity {
     }
 
     private boolean hasOnTvChoices() {
-        return choices.contains(Config.GLASS_STYLE_KEY) || choices.contains(Config.GLOW_STYLE_KEY)
+        return choices.contains(Config.STYLE_GLASS_KEY) || choices.contains(Config.STYLE_GLOW_KEY)
                 || choices.contains("columns") || choices.contains(Config.ROWS_BELOW_DOCK_KEY)
                 || choices.contains("animations") || choices.contains("advanced_effects")
                 || choices.contains(Config.WALLPAPER_CHOICE_KEY) || choices.contains(Config.DOCK_OPACITY_KEY)

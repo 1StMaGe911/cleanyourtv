@@ -117,13 +117,6 @@ final class QuickSettingsOverlay {
         View row = LayoutInflater.from(root.getContext()).inflate(R.layout.item_quick_menu, rows, false);
         ((ImageView) row.findViewById(R.id.icon)).setImageResource(icon);
         ((TextView) row.findViewById(R.id.title)).setText(title);
-        View dot = row.findViewById(R.id.dot);
-        if (dot != null) dot.setVisibility(View.GONE);
-        TextView hint = row.findViewById(R.id.status);
-        if (hint != null) {
-            if (status != 0) hint.setText(status);
-            else hint.setVisibility(View.GONE);
-        }
         row.setOnClickListener(v -> {
             hide();
             try {

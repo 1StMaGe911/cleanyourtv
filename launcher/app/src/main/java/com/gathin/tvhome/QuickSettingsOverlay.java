@@ -27,7 +27,7 @@ final class QuickSettingsOverlay {
     private final WindowManager windows;
     private final View root;
 
-    private QuickSettingsOverlay(HomeKeyService service) {
+    private QuickSettingsOverlay(AccessibilityService service) {
         this.service = service;
         Context themed = LauncherLocale.wrap(service);
         windows = (WindowManager) service.getSystemService(Context.WINDOW_SERVICE);

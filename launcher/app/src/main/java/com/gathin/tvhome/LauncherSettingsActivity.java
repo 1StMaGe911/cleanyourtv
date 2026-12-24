@@ -286,7 +286,7 @@ public final class LauncherSettingsActivity extends Activity {
             int count;
             while ((count = input.read(buffer)) != -1) {
                 total += count;
-                if (total > 10L * 1024L * 1024L) throw new IOException("Image exceeds 10 MB");
+                if (total > 50L * 1024L * 1024L) throw new IOException("Image exceeds 50 MB");
                 output.write(buffer, 0, count);
             }
             if (total == 0) throw new IOException("Empty image");

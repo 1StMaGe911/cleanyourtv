@@ -81,7 +81,7 @@
     <string name="wallpaper_applied">Обои изменены</string>
     <string name="wallpaper_theme_default">Как в теме</string>
     <string name="wallpaper_choose_file">Выбрать изображение из файлов</string>
-    <string name="wallpaper_import_failed">Не удалось загрузить обои. Поддерживаются изображения до 10 МБ.</string>
+    <string name="wallpaper_import_failed">Не удалось загрузить обои. Поддерживаются изображения до 50 МБ.</string>
     <string name="glass_style_label">Подсветка фокуса</string>
     <string name="glass_style_state">Стиль выделения: %1$s</string>
     <string name="glow_style_label">Форма свечения</string>

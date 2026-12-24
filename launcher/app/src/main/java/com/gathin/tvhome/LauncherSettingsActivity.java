@@ -133,6 +133,7 @@ public final class LauncherSettingsActivity extends Activity {
         }
         wallpaperChoice = findViewById(R.id.wallpaperChoice);
         wallpaperChoice.setOnClickListener(v -> showWallpaperPicker());
+        findViewById(R.id.manageWallpapersChoice).setOnClickListener(v -> showCustomWallpaperManager());
         glassStyleChoice = findViewById(R.id.glassStyleChoice);
         glassStyleChoice.setOnClickListener(v -> showStylePicker(
                 R.string.glass_style_label, Config.GLASS_STYLE_KEY,
@@ -240,6 +241,42 @@ public final class LauncherSettingsActivity extends Activity {
                 .show();
     }
 
+    private void showCustomWallpaperManager() {
+        File base = Config.dir(this);
+        File folder = base == null ? null : new File(base, "wallpapers");
+        List<File> custom = new ArrayList<>();
+        for (File file : WallpaperRotation.images(folder)) {
+            if (file.getName().startsWith(CUSTOM_WALLPAPER_PREFIX + "_")) custom.add(file);
+        }
+        if (custom.isEmpty()) {
+            Toast.makeText(this, R.string.wallpaper_no_custom, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String[] labels = new String[custom.size()];
+        for (int i = 0; i < custom.size(); i++) labels[i] = custom.get(i).getName();
+        new AlertDialog.Builder(this).setTitle(R.string.wallpaper_manage)
+                .setItems(labels, (dialog, which) -> {
+                    File selected = custom.get(which);
+                    new AlertDialog.Builder(this).setTitle(R.string.wallpaper_delete_title)
+                            .setMessage(getString(R.string.wallpaper_delete_message, selected.getName()))
+                            .setPositiveButton(R.string.delete, (confirm, action) -> {
+                                if (selected.delete()) {
+                                    String current = choices.getString(Config.WALLPAPER_CHOICE_KEY, null);
+                                    if (selected.getName().equals(current)) {
+                                        choices.edit().remove(Config.WALLPAPER_CHOICE_KEY).apply();
+                                        changed();
+                                    }
+                                    Toast.makeText(this, R.string.wallpaper_deleted, Toast.LENGTH_SHORT).show();
+                                    refresh();
+                                } else {
+                                    Toast.makeText(this, R.string.wallpaper_import_failed, Toast.LENGTH_LONG).show();
+                                }
+                            })
+                            .setNegativeButton(android.R.string.cancel, null).show();
+                })
+                .setNegativeButton(android.R.string.cancel, null).show();
+    }
+
     private void chooseWallpaperFile() {
         Intent picker = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         picker.addCategory(Intent.CATEGORY_OPENABLE);
@@ -276,8 +313,9 @@ public final class LauncherSettingsActivity extends Activity {
             Toast.makeText(this, R.string.wallpaper_import_failed, Toast.LENGTH_LONG).show();
             return;
         }
-        File target = new File(folder, CUSTOM_WALLPAPER_PREFIX + extension);
-        File temporary = new File(folder, CUSTOM_WALLPAPER_PREFIX + ".tmp");
+        String uniqueName = CUSTOM_WALLPAPER_PREFIX + "_" + System.currentTimeMillis();
+        File target = new File(folder, uniqueName + extension);
+        File temporary = new File(folder, uniqueName + ".tmp");
         byte[] buffer = new byte[8192];
         long total = 0;
         try (InputStream input = getContentResolver().openInputStream(uri);
@@ -290,14 +328,7 @@ public final class LauncherSettingsActivity extends Activity {
                 output.write(buffer, 0, count);
             }
             if (total == 0) throw new IOException("Empty image");
-            if (target.exists() && !target.delete()) throw new IOException("Cannot replace wallpaper");
             if (!temporary.renameTo(target)) throw new IOException("Cannot save wallpaper");
-            File[] oldCustom = folder.listFiles((dir, name) ->
-                    name.startsWith(CUSTOM_WALLPAPER_PREFIX + ".") && !name.equals(target.getName()));
-            if (oldCustom != null) for (File oldFile : oldCustom) {
-                //noinspection ResultOfMethodCallIgnored
-                oldFile.delete();
-            }
             choices.edit().putString(Config.WALLPAPER_CHOICE_KEY, target.getName()).apply();
             changed();
             Toast.makeText(this, R.string.wallpaper_applied, Toast.LENGTH_SHORT).show();

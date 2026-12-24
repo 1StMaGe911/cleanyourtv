@@ -71,7 +71,7 @@
     <string name="style_halo">Halo</string>
     <string name="style_radial">Radial</string>
     <string name="style_horizon">Horizon</string>
-    <string name="animations_state">    <string name="animations_state">Animations: %1$s</string>
+    <string name="animations_state">Animations: %1$s</string>
     <string name="advanced_effects">Advanced effects</string>
     <string name="advanced_effects_state">Advanced effects: %1$s</string>
     <string name="open_on_start_label">Open on start</string>

@@ -67,6 +67,10 @@ final class SystemSettings {
      */
     static Intent channelsIntent(Context context) {
         PackageManager pm = context.getPackageManager();
+        // TCL Android TV 14 (55C6K): this vendor action opens the actual antenna/cable scan flow.
+        // Prefer it before generic settings actions, which resolve to the broad Settings hub on this firmware.
+        Intent tclScan = new Intent("com.tcl.tv.action.TV_AUTO_SCAN_SETUP").setPackage("com.tcl.tv");
+        if (pm.resolveActivity(tclScan, PackageManager.MATCH_DEFAULT_ONLY) != null) return tclScan;
         String[] actions = {
                 "android.settings.TV_CHANNELS_SETTINGS",
                 "android.settings.CHANNELS_SETTINGS",

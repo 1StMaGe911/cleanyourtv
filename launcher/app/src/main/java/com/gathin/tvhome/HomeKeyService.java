@@ -280,6 +280,12 @@ public class HomeKeyService extends AccessibilityService {
         return false;
     }
 
+    boolean handlesSettingsKeyCode(int keyCode) {
+        if (keyCode == KeyEvent.KEYCODE_SETTINGS) return true;
+        for (int code : settingsKeycodes) if (code == keyCode) return true;
+        return false;
+    }
+
     private boolean isSettingsKey(KeyEvent event) {
         if (event.getKeyCode() == KeyEvent.KEYCODE_SETTINGS) return true;
         if (isSettingsScancode(event)) return true;

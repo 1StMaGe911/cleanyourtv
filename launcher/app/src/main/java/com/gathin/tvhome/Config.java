@@ -45,8 +45,8 @@ final class Config {
     static final String WALLPAPER_CHOICE_KEY = "wallpaper_choice";
     static final String DOCK_OPACITY_KEY = "dock_opacity";
     static final String CLOCK_FORMAT_KEY = "clock_format";
-    static final String GLASS_STYLE_KEY = "glass_style_choice";
-    static final String GLOW_STYLE_KEY = "glow_style_choice";
+    static final String STYLE_GLASS_KEY = "glass_style_choice";
+    static final String STYLE_GLOW_KEY = "glow_style_choice";
     /**
      * Counts the changes made in Launcher settings. Home remembers the count it was built with and rebuilds on
      * resume when it differs, however the settings were left (see MainActivity#onResume).
@@ -720,8 +720,8 @@ final class Config {
         int dockOpacity = json == null ? 100 : integer(json, "dock_opacity", 100, 30, 100);
         dockOpacity = chosenDockOpacity(choices.getInt(DOCK_OPACITY_KEY, -1), dockOpacity);
         clockFormat = choices.getString(CLOCK_FORMAT_KEY, clockFormat);
-        glassStyle = glassStyle(choices.getString(GLASS_STYLE_KEY, glassStyle));
-        glowStyle = glowStyle(choices.getString(GLOW_STYLE_KEY, glowStyle));
+        glassStyle = glassStyle(choices.getString(STYLE_GLASS_KEY, glassStyle));
+        glowStyle = glowStyle(choices.getString(STYLE_GLOW_KEY, glowStyle));
         String wallpaperOrder = json == null ? WallpaperRotation.ORDER_SHUFFLE
                 : string(json, "wallpaper_order", WallpaperRotation.ORDER_SHUFFLE);
         // An unknown order must not silently change how an existing collection rotates.
@@ -807,12 +807,12 @@ final class Config {
             if (!"absent".equals(token)) editor.remove("columns").remove("animations")
                     .remove("advanced_effects").remove(ROWS_BELOW_DOCK_KEY).remove(WALLPAPER_CHOICE_KEY)
                     .remove(DOCK_OPACITY_KEY).remove(CLOCK_FORMAT_KEY)
-                    .remove(GLASS_STYLE_KEY).remove(GLOW_STYLE_KEY);
+                    .remove(STYLE_GLASS_KEY).remove(STYLE_GLOW_KEY);
             editor.putString(THEME_SIGNATURE_KEY, signature).commit();
         } else if (!seen.equals(signature)) {
             choices.edit().remove("columns").remove("animations").remove("advanced_effects")
                     .remove(ROWS_BELOW_DOCK_KEY).remove(WALLPAPER_CHOICE_KEY).remove(DOCK_OPACITY_KEY)
-                    .remove(CLOCK_FORMAT_KEY).remove(GLASS_STYLE_KEY).remove(GLOW_STYLE_KEY)
+                    .remove(CLOCK_FORMAT_KEY).remove(STYLE_GLASS_KEY).remove(STYLE_GLOW_KEY)
                     .putString(THEME_SIGNATURE_KEY, signature).commit();
         }
     }

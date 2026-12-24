@@ -118,6 +118,7 @@
     <string name="tile_move">Переместить</string>
     <string name="reorder_hint">ОК — взять приложение, стрелки — переместить, Назад — поставить. Ещё раз Назад — готово.</string>
     <string name="reorder_not_saved">Не удалось сохранить новый порядок</string>
+    <string name="reorder_saved">Порядок приложений сохранён</string>
     <string name="app_library">Библиотека приложений</string>
     <string name="library_empty">Нет приложений для запуска</string>
     <string name="library_on_home">На главном экране</string>

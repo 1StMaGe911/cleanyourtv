@@ -114,13 +114,22 @@ public final class TclRemoteKeyService extends AccessibilityService {
     }
 
     private void openSettings() {
+        // Prefer the same non-activity overlay used by HomeKeyService. A translucent Activity can
+        // immediately lose the foreground task on TCL firmware, so the gear appears to do nothing
+        // or falls through to the stock Settings screen instead of showing our side panel.
+        HomeKeyService helper = HomeKeyService.running;
+        if (helper != null) {
+            QuickSettingsOverlay.toggle(helper);
+            Log.i(TAG, "Opened launcher quick settings overlay from TCL remote key");
+            return;
+        }
+        // The TCL log bridge can be enabled without the general key helper. Keep a visible fallback
+        // in that configuration rather than silently dropping the Settings press.
         try {
-            // The gear normally opens TCL/Google TV's side panel. Use the launcher's equivalent
-            // quick panel after launcherx is disabled, rather than dumping the owner into Settings.
             startActivity(new Intent(this, QuickSettingsActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         } catch (ActivityNotFoundException | SecurityException error) {
-            Log.w(TAG, "Launcher quick settings could not be opened; falling back to TV Settings", error);
+            Log.w(TAG, "Launcher quick settings could not be opened", error);
             try {
                 startActivity(new Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             } catch (ActivityNotFoundException | SecurityException fallback) {

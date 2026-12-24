@@ -23,7 +23,7 @@ import android.widget.Toast;
 final class QuickSettingsOverlay {
     private static QuickSettingsOverlay current;
 
-    private final HomeKeyService service;
+    private final AccessibilityService service;
     private final WindowManager windows;
     private final View root;
 

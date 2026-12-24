@@ -180,4 +180,5 @@
     <string name="quick_menu_subtitle">БЫСТРЫЕ НАСТРОЙКИ</string>
     <string name="quick_menu_footer">ПЕРЕМЕЩЕНИЕ  ·  OK — ВЫБРАТЬ  ·  BACK — ЗАКРЫТЬ</string>
     <string name="quick_channels">Настройка телеканалов</string>
+    <string name="reorder_cancelled">Изменения отменены</string>
 </resources>

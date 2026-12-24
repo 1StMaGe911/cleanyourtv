@@ -55,7 +55,6 @@ final class QuickSettingsOverlay {
         // Through Home so the launcher can rebuild after the saved customisation changes.
         addRow(rows, R.drawable.ic_home_settings, R.string.launcher_settings, 0,
                 new Intent(service, MainActivity.class).setAction(MainActivity.ACTION_LAUNCHER_SETTINGS));
-        rows.getChildAt(0).requestFocus();
     }
 
     static boolean isShowing() {
@@ -81,6 +80,13 @@ final class QuickSettingsOverlay {
         try {
             overlay.windows.addView(overlay.root, params);
             current = overlay;
+            // Focus only after attachment; before addView Android has no window to focus.
+            overlay.root.post(() -> {
+                LinearLayout attachedRows = overlay.root.findViewById(R.id.rows);
+                if (attachedRows != null && attachedRows.getChildCount() > 0) {
+                    attachedRows.getChildAt(0).requestFocus();
+                }
+            });
         } catch (RuntimeException unavailable) {
             Toast.makeText(service, R.string.not_available, Toast.LENGTH_SHORT).show();
         }

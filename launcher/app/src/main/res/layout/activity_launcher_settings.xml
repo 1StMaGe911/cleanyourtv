@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FF101419"
+    android:background="#FF080A0F"
     android:fillViewport="true">
 
     <LinearLayout
@@ -11,15 +11,17 @@
         android:orientation="vertical"
         android:paddingStart="72dp"
         android:paddingEnd="72dp"
-        android:paddingTop="38dp"
-        android:paddingBottom="38dp">
+        android:paddingTop="42dp"
+        android:paddingBottom="52dp">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/launcher_settings"
-            android:textColor="#FFFFFFFF"
-            android:textSize="34sp" />
+            android:textColor="#FFE7C36A"
+            android:textSize="34sp"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.025" />
 
         <TextView
             android:id="@+id/reorderChoice"
@@ -31,9 +33,9 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="32dp"
             android:text="@string/columns_label"
-            android:textColor="#FFFFFFFF"
+            android:textColor="#FFE3C16D"
             android:textSize="20sp" />
 
         <LinearLayout
@@ -53,8 +55,9 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
             android:text="@string/rows_below_dock_label"
-            android:textColor="#FFFFFFFF"
-            android:textSize="20sp" />
+            android:textColor="#FFE3C16D"
+            android:textSize="20sp"
+            android:fontFamily="sans-serif-medium" />
 
         <LinearLayout
             android:layout_width="match_parent"

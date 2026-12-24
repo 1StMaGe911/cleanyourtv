@@ -173,4 +173,9 @@
     <string name="clock_format_24">24-hour</string>
     <string name="tcl_remote_key_name">TCL remote buttons</string>
     <string name="tcl_remote_key_description">Restores TCL G10 remote app and Settings buttons without filtering volume or navigation keys.</string>
+    <string name="wallpaper_manage">Manage custom wallpapers</string>
+    <string name="wallpaper_no_custom">No custom wallpapers yet</string>
+    <string name="wallpaper_delete_title">Delete wallpaper?</string>
+    <string name="wallpaper_delete_message">Delete %1$s? This cannot be undone.</string>
+    <string name="wallpaper_deleted">Wallpaper deleted</string>
 </resources>

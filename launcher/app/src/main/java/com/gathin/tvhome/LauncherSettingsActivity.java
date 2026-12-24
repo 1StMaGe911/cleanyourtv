@@ -259,7 +259,7 @@ public final class LauncherSettingsActivity extends Activity {
                     File selected = custom.get(which);
                     new AlertDialog.Builder(this).setTitle(R.string.wallpaper_delete_title)
                             .setMessage(getString(R.string.wallpaper_delete_message, selected.getName()))
-                            .setPositiveButton(R.string.delete, (confirm, action) -> {
+                            .setPositiveButton(R.string.wallpaper_delete_action, (confirm, action) -> {
                                 if (selected.delete()) {
                                     String current = choices.getString(Config.WALLPAPER_CHOICE_KEY, null);
                                     if (selected.getName().equals(current)) {

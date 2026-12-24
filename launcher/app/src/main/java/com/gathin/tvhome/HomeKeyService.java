@@ -149,6 +149,7 @@ public class HomeKeyService extends AccessibilityService {
 
     @Override
     public void onDestroy() {
+        QuickSettingsOverlay.hide(this);
         if (running == this) running = null;
         handler.removeCallbacks(recheckRedirect);
         handler.removeCallbacks(stockHomeBack);
@@ -313,32 +314,7 @@ public class HomeKeyService extends AccessibilityService {
             RemoteKeys.handle(this, event, null, hold);
             boolean held = hold != null && event.getEventTime() - event.getDownTime() >= RemoteKeys.HOLD_MS;
             if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled() && !held) {
-                Intent open;
-                boolean dashboardPanel = false;
-                if (settingsPanel) {
-                    open = new Intent(this, QuickSettingsActivity.class);
-                } else {
-                    // Google TV / TCL launcherx exposes its native side panel through TOGGLE_NOTIFICATION_HANDLER_PANEL.
-                    // Resolve it at runtime so one build supports TCL models with and without DashboardHandler.
-                    Intent dashboard = new Intent("android.app.action.TOGGLE_NOTIFICATION_HANDLER_PANEL")
-                            .setPackage("com.google.android.apps.tv.launcherx");
-                    if (getPackageManager().resolveActivity(dashboard, PackageManager.MATCH_DEFAULT_ONLY) != null) {
-                        open = dashboard;
-                        dashboardPanel = true;
-                    } else {
-                        open = SystemSettings.intent(this, Settings.ACTION_SETTINGS);
-                    }
-                }
-                // Do not clear the task for the native Dashboard: it belongs to the stock launcher.
-                // settings_key_clear_task remains in effect for the original Settings fallback.
-                if (settingsClearTask && !settingsPanel && !dashboardPanel) {
-                    open.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                }
-                try {
-                    startActivity(open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-                } catch (ActivityNotFoundException | SecurityException unavailable) {
-                    Toast.makeText(this, R.string.not_available, Toast.LENGTH_SHORT).show();
-                }
+                QuickSettingsOverlay.toggle(this);
             }
             return true;
         }

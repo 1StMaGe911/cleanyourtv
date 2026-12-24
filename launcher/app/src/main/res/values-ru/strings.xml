@@ -91,7 +91,7 @@
     <string name="style_halo">Ореол</string>
     <string name="style_radial">Радиальная</string>
     <string name="style_horizon">Горизонт</string>
-    <string name="animations_state">    <string name="animations_state">Анимация: %1$s</string>
+    <string name="animations_state">Анимация: %1$s</string>
     <string name="advanced_effects">Расширенные эффекты</string>
     <string name="advanced_effects_state">Расширенные эффекты: %1$s</string>
     <string name="open_on_start_label">Открывать при запуске</string>

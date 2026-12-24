@@ -179,4 +179,8 @@
     <string name="wallpaper_delete_message">Delete %1$s? This cannot be undone.</string>
     <string name="wallpaper_deleted">Wallpaper deleted</string>
     <string name="wallpaper_delete_action">Delete</string>
+    <string name="quick_menu_brand">CLEAN YOUR TV</string>
+    <string name="quick_menu_subtitle">QUICK SETTINGS</string>
+    <string name="quick_menu_footer">NAVIGATE  ·  OK TO SELECT  ·  BACK TO CLOSE</string>
+    <string name="quick_channels">TV channel setup</string>
 </resources>

@@ -1541,7 +1541,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             }
         }
         if (back) {
-            if (!down) endReorder();
+            if (!down) cancelReorder();
             return true;
         }
         int pos = focusedTilePosition();
@@ -1726,6 +1726,21 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             return pos != RecyclerView.NO_POSITION && movingKey.equals(adapter.keyAt(pos)) ? 1f : 0.45f;
         }
         return GridNavigation.idleAlpha(pos, COLUMNS, dockEditing, dockEditSlot, reordering);
+    }
+
+    /** Back cancels the current edit; pressing the pencil button again commits it. */
+    private void cancelReorder() {
+        if (!reordering) return;
+        List<String> original = orderAtStart;
+        if (original != null) {
+            for (int target = 0; target < original.size(); target++) {
+                String key = original.get(target);
+                int current = adapter.positionOf(key);
+                if (current >= 0 && current != target) adapter.move(current, target);
+            }
+        }
+        endReorder();
+        Toast.makeText(this, R.string.reorder_cancelled, Toast.LENGTH_SHORT).show();
     }
 
     /** Ends the mode and saves the order if it changed since the mode started. */

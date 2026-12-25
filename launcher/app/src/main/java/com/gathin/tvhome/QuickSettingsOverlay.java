@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.graphics.PixelFormat;
 import android.provider.Settings;
 import android.view.Gravity;
+import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.WindowManager;
@@ -117,6 +118,15 @@ final class QuickSettingsOverlay {
         View row = LayoutInflater.from(root.getContext()).inflate(R.layout.item_quick_menu, rows, false);
         ((ImageView) row.findViewById(R.id.icon)).setImageResource(icon);
         ((TextView) row.findViewById(R.id.title)).setText(title);
+        // The overlay owns focus while it is visible. Some TV firmwares route the next
+        // remote Settings press to the focused row instead of HomeKeyService.onKeyEvent().
+        // Handle both observed Settings keycodes here as a fallback so the same key closes it.
+        row.setOnKeyListener((view, event) -> {
+            int code = event.getKeyCode();
+            if (code != KeyEvent.KEYCODE_SETTINGS && code != 83) return false;
+            if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) hide();
+            return true;
+        });
         row.setOnClickListener(v -> {
             hide();
             try {

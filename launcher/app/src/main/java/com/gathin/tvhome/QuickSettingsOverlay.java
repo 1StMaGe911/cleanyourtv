@@ -121,9 +121,8 @@ final class QuickSettingsOverlay {
         // The overlay owns focus while it is visible. Some TV firmwares route the next
         // remote Settings press to the focused row instead of HomeKeyService.onKeyEvent().
         // Handle both observed Settings keycodes here as a fallback so the same key closes it.
-        row.setOnKeyListener((view, event) -> {
-            int code = event.getKeyCode();
-            if (code != KeyEvent.KEYCODE_SETTINGS && code != 83) return false;
+        row.setOnKeyListener((view, keyCode, event) -> {
+            if (keyCode != KeyEvent.KEYCODE_SETTINGS && keyCode != 83) return false;
             if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) hide();
             return true;
         });

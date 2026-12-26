@@ -15,6 +15,7 @@ import android.os.Looper;
 import android.os.PowerManager;
 import android.os.SystemClock;
 import android.os.UserManager;
+import android.util.Log;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.provider.Settings;
@@ -301,6 +302,13 @@ public class HomeKeyService extends AccessibilityService {
 
     @Override
     protected boolean onKeyEvent(KeyEvent event) {
+        // Temporary remote diagnostics: record real Android key values without changing routing.
+        Log.i("HomeKeyService", "REMOTE_KEY action=" + event.getAction()
+                + " keyCode=" + event.getKeyCode()
+                + " scanCode=" + event.getScanCode()
+                + " deviceId=" + event.getDeviceId()
+                + " source=" + event.getSource()
+                + " flags=" + event.getFlags());
         // Back closes the floating panel without disturbing the app underneath it.
         if (QuickSettingsOverlay.isShowing() && event.getKeyCode() == KeyEvent.KEYCODE_BACK) {
             if (event.getAction() == KeyEvent.ACTION_UP) QuickSettingsOverlay.hide(this);
